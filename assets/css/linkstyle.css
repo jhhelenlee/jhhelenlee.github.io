@@ -1,15 +1,25 @@
 .brian-always-blue-link /*a, a:visited */ { color: #007bff; }
 
+.greedy-nav .site-title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.greedy-nav .site-title img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
 .mobile-menu {
   display: none;
 }
 
 @media (max-width: 767px) {
-  .greedy-nav .site-title {
-    flex: 1;
-    min-width: 0;
-  }
-
   .greedy-nav .visible-links {
     display: none;
   }
