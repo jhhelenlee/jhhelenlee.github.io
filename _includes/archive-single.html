@@ -13,6 +13,13 @@
   {% endif %}
 {% endif %}
 
+{% assign excerpt_content = post.content %}
+{% if post.content contains '<!-- post-carousel-start -->' and post.content contains '<!-- post-carousel-end -->' %}
+  {% assign before_carousel = post.content | prepend: '<!-- post-content-start -->' | split: '<!-- post-carousel-start -->' | first | remove_first: '<!-- post-content-start -->' %}
+  {% assign after_carousel = post.content | append: '<!-- post-content-end -->' | split: '<!-- post-carousel-end -->' | last | remove: '<!-- post-content-end -->' %}
+  {% assign excerpt_content = before_carousel | append: after_carousel %}
+{% endif %}
+
 {% if post.id %}
   {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
 {% else %}
@@ -53,7 +60,7 @@
         {% endfor %}
       </ul>
     {% endif %}
-    {% if post.content %}<p class="archive__item-excerpt" itemprop="description">{{ post.content | strip_html | truncate: 160 }}</p>{% endif %}
+    {% if excerpt_content %}<p class="archive__item-excerpt" itemprop="description">{{ excerpt_content | strip_html | normalize_whitespace | truncate: 160 }}</p>{% endif %}
     </div>
   </article>
 </div>

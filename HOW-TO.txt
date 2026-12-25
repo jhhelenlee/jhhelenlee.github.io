@@ -85,13 +85,13 @@ an unfinished post out of the blog, keep it outside _posts until ready.
    The first photo also appears with the post on the Blog and topic pages.
 
 3. The template already contains the example line below. Edit it, or paste
-   the line into the post wherever the carousel should appear:
+   the line into the post:
 
    {% include post-carousel.html folder="/assets/images/261224-a-day-at-the-museum" %}
 
    Change the folder path to match your folder exactly, including spelling
    and capitalization. Put the include on its own line, with a blank line
-   before and after it.
+   before and after it. The carousel appears above the post text.
 
 For a single photo in the middle of the text instead of a carousel, use:
 
@@ -117,23 +117,26 @@ To add a new topic to the Blog page, use a tag. For example, to add Food:
    inside it. Copy the following into the file:
 
    ---
-   layout: archive
+   layout: blog-topic
    title: Food
    tag: food
    permalink: /blog/food/
    ---
 
-   [&larr; Back to Blog](/blog/)
+   {% include title-only-toggle.html %}
 
    {% assign tagged_posts = site.posts | where_exp: "post", "post.tags contains 'food'" %}
+   <div class="entries-list" id="blog-post-list">
    {% for post in tagged_posts %}
      {% include archive-single.html type="list" %}
    {% endfor %}
+   </div>
 
    For another topic, replace food in the folder, tag, permalink, and quotes
    after contains with the new tag name, and change the title. The tag
-   name must exactly match the tag in the posts. The tag setting makes the
-   tag badges link to this page. To put an
+   name must exactly match the tag in the posts. The blog-topic layout
+   displays "Blog: Food" with a link back to the Blog page. The tag setting
+   makes the tag badges link to this page. To put an
    individual post under this topic's URL, set its permalink to
    /blog/food/:title/ as described in section 1.
 

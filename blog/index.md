@@ -1,5 +1,5 @@
 ---
-layout: home
+layout: blog-home
 permalink: /blog/
 author_profile: false
 ---

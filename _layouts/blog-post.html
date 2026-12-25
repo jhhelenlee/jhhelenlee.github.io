@@ -1,0 +1,14 @@
+---
+layout: single
+---
+
+{% if content contains '<!-- post-carousel-start -->' and content contains '<!-- post-carousel-end -->' %}
+  {% assign before_carousel = content | prepend: '<!-- post-content-start -->' | split: '<!-- post-carousel-start -->' | first | remove_first: '<!-- post-content-start -->' %}
+  {% assign carousel = content | split: '<!-- post-carousel-start -->' | last | split: '<!-- post-carousel-end -->' | first %}
+  {% assign after_carousel = content | append: '<!-- post-content-end -->' | split: '<!-- post-carousel-end -->' | last | remove: '<!-- post-content-end -->' %}
+  {{ carousel }}
+  {{ before_carousel }}
+  {{ after_carousel }}
+{% else %}
+  {{ content }}
+{% endif %}
