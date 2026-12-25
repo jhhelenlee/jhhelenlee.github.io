@@ -1,0 +1,146 @@
+HOW TO ADD TO THE BLOG
+======================
+
+You only need to edit the source files described below. Do not edit _site:
+Jekyll creates that folder automatically and can overwrite it.
+
+
+1. ADD A BLOG POST
+------------------
+
+1. Copy _drafts/POST_TEMPLATE.md into _posts and rename the copy like this:
+
+   2026-12-24-a-day-at-the-museum.md
+
+   Use the publication date in YYYY-MM-DD format, followed by a short name.
+   Use lowercase English letters, numbers, and hyphens for the short name.
+   The file must end in .md, not .txt or .docx.
+
+2. Open the copy in a plain-text editor. Replace the example title, date,
+   permalink, tags, and paragraphs with your own. The template
+   begins:
+
+   ---
+   title: "A Day at the Museum"
+   date: 2026-12-24
+   permalink: /blog/museums/:title/
+   tags: ["museum"]
+   ---
+
+   Paste your post here.
+
+   Start a new paragraph by leaving a blank line.
+
+   The lines containing --- must stay in place. The settings between them
+   are not part of the article. Set the date to match the filename.
+   Keep the title in quotes; if the title contains a double quote, put a
+   backslash before it, like this: title: "A \"Wonderful\" Day".
+
+   In the permalink, change museums to the post's main topic, such as
+   concerts, ballet, books, travel, or theatre. Leave :title/ as written:
+   Jekyll replaces it with the short name from the filename. This example
+   produces /blog/museums/a-day-at-the-museum/. Each post needs a different
+   short name within its topic, even if its date is different.
+
+3. Paste text copied from Word below the second --- line. The template also
+   includes an example photo carousel: update it as described in section 2,
+   or delete the carousel line if you do not want photos. Save as plain text
+   in UTF-8. Do not save a Word document with a .md extension. Text editors
+   such as VS Code or a plain-text editor work well. Word formatting and
+   embedded photos do not automatically carry over; add photos as below.
+   Separate paragraphs with a blank line. Lines beginning with #, -, or
+   numbers followed by a period may be treated as Markdown formatting, so
+   check the preview if pasted text looks different from what you expected.
+
+Tags describe topics. Use existing names where possible and keep spelling
+and capitalization consistent. For example, a concert while traveling could
+use tags: ["classical-music", "travel"]. Changing the permalink or filename's
+short name later changes the address and may break existing links.
+
+The topic links on the Blog page use tags. For example,
+Classical music selects the classical-music tag even though its address is
+/blog/concerts/. To add a new topic link, see section 3. Use the same topic
+name in the permalink when the post should live under that topic's URL.
+
+Posts dated in the future normally do not appear until their date. To keep
+an unfinished post out of the blog, keep it outside _posts until ready.
+
+
+2. ADD PHOTOS TO A POST
+-----------------------
+
+1. Make a folder inside assets/images for this post, for example:
+
+   assets/images/261224-a-day-at-the-museum/
+
+2. Copy the photos into that folder. Use JPG, JPEG, PNG, or WebP files.
+   Name them in the order you want them shown, for example:
+
+   01.jpg
+   02.jpg
+   03.jpg
+
+   The carousel sorts by filename, not by the date the photo was taken.
+   Include only photos you want displayed. Videos are not shown.
+   The first photo also appears with the post on the Blog and topic pages.
+
+3. The template already contains the example line below. Edit it, or paste
+   the line into the post wherever the carousel should appear:
+
+   {% include post-carousel.html folder="/assets/images/261224-a-day-at-the-museum" %}
+
+   Change the folder path to match your folder exactly, including spelling
+   and capitalization. Put the include on its own line, with a blank line
+   before and after it.
+
+For a single photo in the middle of the text instead of a carousel, use:
+
+   {% include post-image.html src="/assets/images/261224-a-day-at-the-museum/01.jpg" caption="At the museum" %}
+
+Change the path and caption to match the photo. The caption is
+optional: remove caption="At the museum" if you do not want one.
+
+
+3. ADD A BLOG TOPIC
+-------------------
+
+To add a new topic to the Blog page, use a tag. For example, to add Food:
+
+1. Add the tag to the tags line of each relevant post:
+
+   tags: ["food"]
+
+   You can keep other tags too, for example: tags: ["food", "travel"].
+   The topic page below selects posts by tag.
+
+2. Create the folder tags/food and create a plain-text file named index.md
+   inside it. Copy the following into the file:
+
+   ---
+   layout: archive
+   title: Food
+   tag: food
+   permalink: /blog/food/
+   ---
+
+   [&larr; Back to Blog](/blog/)
+
+   {% assign tagged_posts = site.posts | where_exp: "post", "post.tags contains 'food'" %}
+   {% for post in tagged_posts %}
+     {% include archive-single.html type="list" %}
+   {% endfor %}
+
+   For another topic, replace food in the folder, tag, permalink, and quotes
+   after contains with the new tag name, and change the title. The tag
+   name must exactly match the tag in the posts. The tag setting makes the
+   tag badges link to this page. To put an
+   individual post under this topic's URL, set its permalink to
+   /blog/food/:title/ as described in section 1.
+
+3. (Optional) To show a link alongside the existing Blog topics, edit blog/index.md.
+   Add a line like so:
+
+   <a href="/blog/food/">Food</a>
+
+   For another topic, change the link text and make the address match the
+   permalink in step 2. This adds a Blog topic link, not a main menu item.

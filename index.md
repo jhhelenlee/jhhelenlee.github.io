@@ -1,4 +1,7 @@
 ---
-layout: home
-author_profile: false
+layout: single
+title: Jounghyun Helen Lee
+permalink: /
 ---
+
+Welcome to my website.

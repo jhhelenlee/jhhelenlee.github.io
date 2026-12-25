@@ -1,0 +1,56 @@
+<div class="post-carousel">
+  <div class="post-carousel__viewport">
+    {% assign folder = include.folder | append: '/' %}
+    {% assign files = site.static_files | sort: 'path' %}
+    {% assign slide_index = 0 %}
+    {% for image in files %}
+      {% assign lower_path = image.path | downcase %}
+      {% if image.path contains folder and lower_path contains '.jpg' or image.path contains folder and lower_path contains '.jpeg' or image.path contains folder and lower_path contains '.png' or image.path contains folder and lower_path contains '.webp' %}
+        <figure class="post-carousel__slide{% if slide_index == 0 %} is-active{% endif %}" data-slide="{{ slide_index }}">
+          <img src="{{ image.path | relative_url }}" alt="{{ include.alt | default: '' | escape }}">
+        </figure>
+        {% assign slide_index = slide_index | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if slide_index > 1 %}
+    <button class="post-carousel__button post-carousel__button--previous" type="button" aria-label="Previous photo">&#8592;</button>
+    <button class="post-carousel__button post-carousel__button--next" type="button" aria-label="Next photo">&#8594;</button>
+    <div class="post-carousel__dots" aria-label="Choose photo">
+      {% assign dot_limit = slide_index | minus: 1 %}
+      {% for dot_index in (0..dot_limit) %}
+        <button class="post-carousel__dot{% if dot_index == 0 %} is-active{% endif %}" type="button" data-dot="{{ dot_index }}" aria-label="Show photo {{ dot_index | plus: 1 }}"></button>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <script>
+  (function () {
+    var carousel = document.currentScript.parentElement;
+
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll('[data-slide]'));
+    var current = 0;
+    var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-dot]'));
+
+    function show(index) {
+      if (!slides.length) return;
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, slideIndex) {
+        slide.classList.toggle('is-active', slideIndex === current);
+      });
+      dots.forEach(function (dot, dotIndex) {
+        dot.classList.toggle('is-active', dotIndex === current);
+        dot.setAttribute('aria-current', dotIndex === current ? 'true' : 'false');
+      });
+    }
+
+    var previous = carousel.querySelector('.post-carousel__button--previous');
+    var next = carousel.querySelector('.post-carousel__button--next');
+    if (previous) previous.addEventListener('click', function () { show(current - 1); });
+    if (next) next.addEventListener('click', function () { show(current + 1); });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () { show(Number(dot.dataset.dot)); });
+    });
+    show(0);
+  }());
+  </script>
+</div>

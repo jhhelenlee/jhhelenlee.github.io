@@ -1,0 +1,10 @@
+<div class="post-photo-reel" aria-label="Photo reel">
+{% assign reel_files = site.static_files | sort: 'path' %}
+{% for image in reel_files %}
+  {% if image.path contains include.folder %}
+  <figure class="post-photo-reel__item">
+    <img src="{{ image.path | relative_url }}" alt="">
+  </figure>
+  {% endif %}
+{% endfor %}
+</div>

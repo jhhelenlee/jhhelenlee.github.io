@@ -1,5 +1,6 @@
 ---
 title:  Carnegie Hall - Baltimore Symphony Orchestra
-categories: arts concert orchestra
+permalink: /blog/concerts/:title/
+tags: [classical-music]
 ---
 This is about a visit to see the Baltimore Symphony Orchestra at Carnegie Hall.

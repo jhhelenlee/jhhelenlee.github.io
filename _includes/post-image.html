@@ -1,0 +1,4 @@
+<figure class="post-photo">
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: '' | escape }}">
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

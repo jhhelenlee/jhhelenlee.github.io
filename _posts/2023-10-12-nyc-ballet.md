@@ -1,17 +1,11 @@
 ---
-title:  NYC Ballet 2023-10-12
-categories: arts ballet nycballet
-filepath: assets/images/2023-10-12-nyc-ballet
+title: "NYC Ballet 2023-10-12"
+date: 2023-10-12
+permalink: /blog/ballet/:title/
+tags: ["ballet"]
 ---
-{% include image-gen.html %}
-
-{{ image_containers[0] }}
 
 즉흥적으로 #뉴욕시티발레 섭스크립션을 시작했다. 실은 귀한 인친님 연말에 뉴욕에 오신대서 호두까기인형 티켓 알아보러 들어갔다가 충동구매. ABT가 새 디렉터를 맞아 조금씩 변화를 도모하는걸 보고 뉴욕시티발레 를 구독할때가 됐다 싶었던게 핑계. 오늘 내가 구매한 시즌 첫공연. All Balanchine. 발란쉰 초기 안무를 주제로한 세가지 공연 모음이다.
-
-{{ image_containers[1] }}
-{{ image_containers[2] }}
-{{ image_containers[3] }}
 
 #세레나데
 제목만 들으면 사랑의 기대로 희망과 기쁨에 넘칠거라 생각되지만 반대로 차분하게 가라앉아 있고 오히려 잔잔한 슬픔이 감돈다. 듣기 편안한 차이콥스키의 소나티나, 왈츠, 그리고 엘러지를 배경으로 단순해 보이면서도 발레동작의 모든 요소를 갖추고 있다. 피아노로 치면 체르니 30번 느낌이랄까. 연습 안무들을 모아 작품을 만든듯. #발란쉰 오리지날 안무로 뉴욕 시티발레의 시그니쳐 작품이라 함.
@@ -26,5 +20,4 @@ filepath: assets/images/2023-10-12-nyc-ballet
 
 바쁘네 어쩌네 해도 미리 미리 공연 예약 해놓길 잘했다. 덕분에 리후레쉬 제대로 했음. 😊
 
-{{ image_containers[4] }}
-{{ image_containers[5] }}
+{% include post-carousel.html folder="/assets/images/231012-nyc-ballet" %}
