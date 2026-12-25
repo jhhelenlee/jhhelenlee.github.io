@@ -1,7 +1,9 @@
 ---
 layout: single
-title: Jounghyun Helen Lee
+title: Along The Hudson
 permalink: /
 ---
 
 Welcome to my website.
+
+JHL
